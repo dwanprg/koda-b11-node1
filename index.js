@@ -26,13 +26,16 @@ const playlist = [
     ],
   },
 ];
-playlist.forEach((items) => {
-  items.songs.forEach((song) => {
-    fs.writeFile(`${items.artist} - ${song}.mp3`, "", (err) => {
-      if (err) {
-        console.log("Error: ", err);
-      }
+function music() {
+  playlist.forEach((items) => {
+    items.songs.forEach((song) => {
+      fs.writeFile(`${items.artist} - ${song}.mp3`, "", (err) => {
+        if (err) {
+          console.log("Error: ", err);
+        }
+      });
     });
   });
-});
-console.log("15 file musik berhasil dibuat.");
+  console.log("15 file musik berhasil dibuat.");
+}
+music();

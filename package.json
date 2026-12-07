@@ -1,11 +1,11 @@
 {
   "name": "koda-b11-node1",
   "version": "1.0.0",
-  "description": "program generate 15 file musik",
+  "description": "program generate music",
   "keywords": [
-    "musik",
-    "file",
-    "generate"
+    "music",
+    "generate",
+    "file"
   ],
   "homepage": "https://github.com/dwanprg/koda-b11-node1#readme",
   "bugs": {
@@ -19,7 +19,19 @@
   "author": "dwanprg",
   "type": "commonjs",
   "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.74.0"
   }
 }

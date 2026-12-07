@@ -1,0 +1,25 @@
+{
+  "name": "koda-b11-node1",
+  "version": "1.0.0",
+  "description": "program generate 15 file musik",
+  "keywords": [
+    "musik",
+    "file",
+    "generate"
+  ],
+  "homepage": "https://github.com/dwanprg/koda-b11-node1#readme",
+  "bugs": {
+    "url": "https://github.com/dwanprg/koda-b11-node1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dwanprg/koda-b11-node1.git"
+  },
+  "license": "ISC",
+  "author": "dwanprg",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

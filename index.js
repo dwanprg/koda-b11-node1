@@ -27,19 +27,19 @@ const playlist = [
   },
 ];
 function music() {
-  let finish = 0;
   const totalMusic = playlist.reduce(
     (total, item) => total + item.songs.length,
     0,
   );
-  playlist.forEach((items) => {
+  playlist.forEach((items, _, arr) => {
     items.songs.forEach((song) => {
       fs.writeFile(`${items.artist} - ${song}.mp3`, "", (err) => {
         if (err) {
           console.log("Error: ", err);
+          return;
         }
-        finish++;
-        if (finish === totalMusic) {
+        arr.done = (arr.done || 0) + 1;
+        if (arr.done === totalMusic) {
           console.log(`${totalMusic} file musik berhasil dibuat.`);
         }
       });

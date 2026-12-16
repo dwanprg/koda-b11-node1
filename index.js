@@ -1,4 +1,4 @@
-const fs = require("node:fs");
+const fs = require("node:fs/promises");
 
 const playlist = [
   {
@@ -26,24 +26,21 @@ const playlist = [
     ],
   },
 ];
+
 function music() {
-  const totalMusic = playlist.reduce(
-    (total, item) => total + item.songs.length,
-    0,
-  );
-  playlist.forEach((items, _, arr) => {
-    items.songs.forEach((song) => {
-      fs.writeFile(`${items.artist} - ${song}.mp3`, "", (err) => {
-        if (err) {
-          console.log("Error: ", err);
-          return;
-        }
-        arr.done = (arr.done || 0) + 1;
-        if (arr.done === totalMusic) {
-          console.log(`${totalMusic} file musik berhasil dibuat.`);
-        }
-      });
+  Promise.all(
+    playlist.flatMap((items) =>
+      items.songs.map((song) =>
+        fs.writeFile(`${items.artist} - ${song}.mp3`, ""),
+      ),
+    ),
+  )
+    .then((results) => {
+      console.log(`${results.length} file musik berhasil dibuat.`);
+    })
+    .catch((err) => {
+      console.log("Error: ", err);
     });
-  });
 }
+
 music();

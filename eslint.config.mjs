@@ -1,19 +1,18 @@
 import js from "@eslint/js";
-import globals from "globals";
 import { defineConfig } from "eslint/config";
+import globals from "globals";
 
 export default defineConfig([
   {
     files: ["**/*.{js,mjs,cjs}"],
     plugins: { js },
     extends: ["js/recommended"],
-    languageOptions: { globals: globals.browser },
+    languageOptions: { globals: globals.node },
   },
   {
     files: ["**/*.js"],
     languageOptions: { sourceType: "commonjs" },
     rules: {
-      // UNTUK MENGATUR KERAPIAN
       "indent": ["error", 2],
       "semi": ["error", "always"],
       "quotes": ["error", "double", { avoidEscape: true }],

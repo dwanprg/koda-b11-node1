@@ -1,2 +1,5 @@
+# Dependencies
+node_modules/
+
 # Abaikan semua file musik hasil generate
 *.mp3
